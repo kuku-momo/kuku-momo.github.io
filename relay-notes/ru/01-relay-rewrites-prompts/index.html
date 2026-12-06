@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как понять, что API-релей переписывает ваши промпты</title>
+<meta name="description" content="Жалобы «модель поглупела» почти никогда не про модель. Они про слой между вами и моделью.
+За последние месяцы я разобрал это на практике, и всё сводит">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kuku-momo.github.io/relay-notes/ru/01-relay-rewrites-prompts/">
+<link rel="alternate" hreflang="ru" href="https://kuku-momo.github.io/relay-notes/ru/01-relay-rewrites-prompts/">
+<style>body{font:16px/1.8 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#0b1220;color:#dbeafe;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:40px 22px 70px}
+nav{font-size:14px;color:#7f93b5;margin-bottom:26px}nav a{color:#67a4ff;text-decoration:none;margin-right:14px}
+h1{font-size:27px;line-height:1.35;margin:0 0 18px}
+h2{font-size:19px;margin:30px 0 10px;padding-top:12px;border-top:1px solid #1c2740;color:#cfe0ff}
+h3{font-size:17px;color:#cfe0ff}
+p,li{color:#c2d0e6}ul,ol{margin:10px 0 10px 22px}li{margin:6px 0}
+pre{background:#0f1a2c;border:1px solid #1c2740;border-radius:8px;padding:14px;overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:#a5d6ff}
+pre code{color:#c9d7ee}
+hr{border:0;border-top:1px solid #1c2740;margin:26px 0}
+a{color:#67a4ff}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid #1c2740;color:#6b7f9e;font-size:13px}
+.langbar{font-size:13px;margin:0 0 20px}
+.langbar a{padding:2px 8px;border:1px solid #1e2c49;border-radius:6px;margin-right:6px;text-decoration:none}
+.langbar a.on{background:#1b2a4a;color:#cfe0ff;border-color:#2f6bff}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Как понять, что API-релей переписывает ваши промпты", "inLanguage": "ru", "url": "https://kuku-momo.github.io/relay-notes/ru/01-relay-rewrites-prompts/", "author": {"@type": "Organization", "name": "TTapi"}, "publisher": {"@type": "Organization", "name": "TTapi", "url": "https://ai.tt2066.top/"}}</script>
+</head><body><div class="wrap">
+<nav><a href="/relay-notes/">All notes</a><a href="/ai-relay/">Docs</a><a href="https://ai.tt2066.top/">Relay</a></nav>
+<div class="langbar"><a href="/relay-notes/ru/01-relay-rewrites-prompts/">Русский</a></div>
+<h1>Как понять, что API-релей переписывает ваши промпты</h1>
+<p>Жалобы «модель поглупела» почти никогда не про модель. Они про слой между вами и моделью.</p>
+<p>За последние месяцы я разобрал это на практике, и всё сводится к трём вещам, которые молча меняют запрос по дороге к upstream API. Ни одна из них не возвращает ошибку.</p>
+<h3>Три типа перезаписи</h3>
+<p>1. Переписывание промпта. Ваш текст перефразируется в «более безопасную» форму ещё до попадания в модель. Ответ выглядит нормально, но заданные вами ограничения исчезли.</p>
+<p>2. Подмена системного промпта. Системный промпт оператора заменяется дефолтным от вендора. Голос модели сохраняется, ваши инструкции — нет.</p>
+<p>3. Тихий даунгрейд. Запрос уходит на более дешёвую модель. Ни ошибки, ни изменения заголовков — просто более поверхностный ответ.</p>
+<p>Все три невидимы со стороны клиента. Замечаете вы только то, что качество «поплыло».</p>
+<h3>Тест из трёх шагов, который это ловит</h3>
+<p>Идея — отправить запрос с жёсткой проверяемой структурой и посмотреть, выживет ли она.</p>
+<pre><code>curl -s "$BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $KEY" \
+  -H "content-type: application/json" \
+  -d '{"model":"&lt;model>","messages":[{"role":"user","content":"Output only this JSON, no explanation: {\"alpha\":1,\"beta\":2}"}]}'</code></pre>
+<p>Дальше сравните с прямым запросом к upstream:</p>
+<ul>
+<li>Имена ключей изменились → промпт переписан.</li>
+<li>Появились дисклеймеры → подменён системный промпт.</li>
+<li>Структура верна, но рассуждение тонкое → сработал fallback на дешёвую модель.</li>
+</ul>
+<p>Прогоните три раза. Сэмплинг даст разную формулировку каждый раз, но *структура* должна оставаться стабильной. Если структура плавает между запусками — что-то на стороне провайдера делает недетерминированную правку.</p>
+<h3>Что на практике означает «без перезаписи»</h3>
+<p>Единственная конфигурация, которая выдерживает проверку: промпт уходит в upstream API без изменений — без шага ревью, без шага переписывания, без инъекции системного промпта.</p>
+<p>Внутренности провайдера проверить нельзя — можно только наблюдать. Поэтому держите команду-пробу под рукой, прогоняйте её, когда качество просело, и меняйте маршрут, когда она проваливается. Это пять минут против недели вопросов «это я или они».</p>
+<hr/>
+<p>*Заметки про релей, который использую для этого: <a href="https://kuku-momo.github.io/pojia-cloud/">kuku-momo.github.io/pojia-cloud</a>. Тест выше работает с любым OpenAI- или Anthropic-совместимым эндпоинтом и не требует конкретного вендора.*</p>
+<footer>TTapi · <a href="https://ai.tt2066.top/">ai.tt2066.top</a> · <a href="/relay-notes/">more notes</a></footer>
+</div></body></html>

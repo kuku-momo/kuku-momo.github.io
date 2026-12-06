@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code ve Codex'i API relay'e bağlamak: base_url, kimlik doğrulama ve dört hata</title>
+<meta name="description" content="curl çalışıyor ama istemci hata veriyorsa sorun neredeyse hiçbir zaman relay değildir; base_url veya başlık formatıdır.
+1. base_url: /v1 ile mi, olmad">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kuku-momo.github.io/relay-notes/tr/01-relay-baglama/">
+<link rel="alternate" hreflang="tr" href="https://kuku-momo.github.io/relay-notes/tr/01-relay-baglama/">
+<style>body{font:16px/1.8 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#0b1220;color:#dbeafe;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:40px 22px 70px}
+nav{font-size:14px;color:#7f93b5;margin-bottom:26px}nav a{color:#67a4ff;text-decoration:none;margin-right:14px}
+h1{font-size:27px;line-height:1.35;margin:0 0 18px}
+h2{font-size:19px;margin:30px 0 10px;padding-top:12px;border-top:1px solid #1c2740;color:#cfe0ff}
+h3{font-size:17px;color:#cfe0ff}
+p,li{color:#c2d0e6}ul,ol{margin:10px 0 10px 22px}li{margin:6px 0}
+pre{background:#0f1a2c;border:1px solid #1c2740;border-radius:8px;padding:14px;overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:#a5d6ff}
+pre code{color:#c9d7ee}
+hr{border:0;border-top:1px solid #1c2740;margin:26px 0}
+a{color:#67a4ff}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid #1c2740;color:#6b7f9e;font-size:13px}
+.langbar{font-size:13px;margin:0 0 20px}
+.langbar a{padding:2px 8px;border:1px solid #1e2c49;border-radius:6px;margin-right:6px;text-decoration:none}
+.langbar a.on{background:#1b2a4a;color:#cfe0ff;border-color:#2f6bff}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude Code ve Codex'i API relay'e bağlamak: base_url, kimlik doğrulama ve dört hata", "inLanguage": "tr", "url": "https://kuku-momo.github.io/relay-notes/tr/01-relay-baglama/", "author": {"@type": "Organization", "name": "TTapi"}, "publisher": {"@type": "Organization", "name": "TTapi", "url": "https://ai.tt2066.top/"}}</script>
+</head><body><div class="wrap">
+<nav><a href="/relay-notes/">All notes</a><a href="/ai-relay/">Docs</a><a href="https://ai.tt2066.top/">Relay</a></nav>
+<div class="langbar"><a href="/relay-notes/tr/01-relay-baglama/">Türkçe</a></div>
+<h1>Claude Code ve Codex'i API relay'e bağlamak: base_url, kimlik doğrulama ve dört hata</h1>
+<p>curl çalışıyor ama istemci hata veriyorsa sorun neredeyse hiçbir zaman relay değildir; base_url veya başlık formatıdır.</p>
+<h3>1. base_url: /v1 ile mi, olmadan mı</h3>
+<p>İstemci kendi yolunu ekler:</p>
+<pre><code>POST {base}/chat/completions
+POST {base}/messages</code></pre>
+<p>Bu yüzden:</p>
+<ul>
+<li>OpenAI SDK `base_url = "https://relay-adresiniz/v1"` bekler</li>
+<li>Anthropic SDK `base_url = "https://relay-adresiniz"` bekler — `/v1` olmadan</li>
+</ul>
+<h3>2. Kimlik doğrulama</h3>
+<pre><code># OpenAI
+Authorization: Bearer sk-anahtariniz
+
+# Anthropic
+x-api-key: sk-anahtariniz
+anthropic-version: 2023-06-01</code></pre>
+<h3>3. Dört hata kodu</h3>
+<p>Kod   Neden   Çözüm</p>
+<p>--- --- ---</p>
+<p>401   Geçersiz anahtar / yanlış başlık   Bearer veya x-api-key</p>
+<p>403   Model için yetki yok   Grup veya anahtar değiştir</p>
+<p>404   base_url hatalı   `/v1` ekle veya kaldır</p>
+<p>429   Grup eşzamanlılık limiti   Üst gruba geç, paralelliği azalt</p>
+<h3>4. Akış (streaming) testi</h3>
+<pre><code>curl -N -s "$BASE/chat/completions" \
+  -H "Authorization: Bearer $KEY" -H "content-type: application/json" \
+  -d '{"model":"MODEL","stream":true,"max_tokens":32,"messages":[{"role":"user","content":"merhaba"}]}'</code></pre>
+<p>Çıktı parça parça geliyorsa arada tampon yapan bir proxy vardır.</p>
+<hr/>
+<p>*Dokümantasyon: <a href="https://kuku-momo.github.io/ai-relay/">kuku-momo.github.io/ai-relay</a> · Fiyat tablosu: <a href="https://kuku-momo.github.io/pojia-rates/">kuku-momo.github.io/pojia-rates</a>*</p>
+<footer>TTapi · <a href="https://ai.tt2066.top/">ai.tt2066.top</a> · <a href="/relay-notes/">more notes</a></footer>
+</div></body></html>
