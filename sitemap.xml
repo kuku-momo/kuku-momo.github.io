@@ -19,4 +19,35 @@
   <url><loc>https://kuku-momo.github.io/ttapi/join/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://kuku-momo.github.io/ttapi/join/en/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kuku-momo.github.io/ttapi/join/ru/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/en/01-cloud-review-detection/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/en/02-base-url-v1/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/en/03-benchmark-relay/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/en/04-claude-404-map/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/en/05-openai-compatible/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/en/06-ttft-vs-latency/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ar/01-relay-connection/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/de/01-relay-anbinden/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/es/01-conectar-relay/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/es/02-reescritura-prompts/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/fa/01-relay-connection/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/fa/02-prompt-rewrite/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/fr/01-connecter-relay/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/id/01-hubungkan-relay/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/it/01-relay-connection/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ja/01-relay-connection/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ko/01-relay-connection/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/pt/01-conectar-relay/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/01-relay-rewrites-prompts/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/02-base-url-v1/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/03-4pda-install/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/04-vybor-gruppy/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/05-429-parallel/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/06-streaming-sse/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/07-schet-za-api/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/08-monitoring/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/ru/09-checklist-claude-code/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/tr/01-relay-baglama/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/tr/02-429-paralel/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kuku-momo.github.io/relay-notes/vi/01-ket-noi-relay/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
